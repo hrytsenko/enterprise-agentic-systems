@@ -26,7 +26,7 @@ Whether the organization runs models and data itself depends on data terms, but 
 When a vendor runs a part, its **data terms** decide what happens to the data: whether it is used for training, how long it is kept, and in which region it is processed. The terms fall short, and the organization has to own the part, when:
 
 - **A legal obligation**, such as regulation or a customer contract, forbids sending the data to a vendor, or to one whose home laws can force it to hand over data stored in another country.
-- **A closed network** keeps sensitive systems off the internet, so their data cannot reach a vendor at all.
+- **A closed network** keeps systems off the internet, so their data cannot reach a vendor at all.
 
 Where the terms are enough, the vendor's solution is simpler and usually the better choice, so the organization owns a part only for the work that needs it.
 
@@ -36,7 +36,7 @@ Where the terms are enough, the vendor's solution is simpler and usually the bet
 
 # Teams
 
-Where the organization owns a part, it needs teams with the expertise to run it.
+The organization needs teams with the expertise to run its agentic systems.
 
 - **Governance team**, with security, sets policies, approves assets and models after they are tried on real tasks, and gives each data source, definition, and ontology an owner.
 - **Data engineers** build the pipelines and monitor their runs.
@@ -148,7 +148,7 @@ The software that runs a model on GPUs. Turning a request into a response is cal
 ---
 
 <!-- _header: Sovereign models -->
-<!-- _footer: "Reference product: [Qwen](https://huggingface.co/Qwen), a model family with open-weight models of many sizes." -->
+<!-- _footer: "Reference product: [Qwen](https://huggingface.co/Qwen), a model family with open-weight models of many sizes, often also published in quantized versions." -->
 
 # Open-weight model
 
@@ -171,7 +171,7 @@ Semantic data is data that agents can find by its meaning, rather than by exact 
 - **Knowledge graph** links business entities by one ontology.
 
 > - **Set ownership.** Only the organization can decide which content is correct and what it means, so each source needs an owner.
-> - **Propagate permissions.** A copy without the permissions of its source can show anyone what only some may see.
+> - **Propagate permissions.** Search and graphs work on copies, and a copy without the permissions of its source can show anyone what only some may see.
 
 ---
 
@@ -183,10 +183,10 @@ Semantic data is data that agents can find by its meaning, rather than by exact 
 A search for the parts of documents closest in meaning to a question, in a copy prepared ahead of time.
 
 - **Index.** Split documents into chunks, and load them with metadata and embeddings into a vector store.
-- **Match.** Compare embeddings, add keywords in hybrid search, and filter by metadata and permissions.
+- **Match.** Compare embeddings, add keywords in hybrid search, and filter by metadata and by the permissions of who asks.
 - **Rank.** Order the chunks by relevance with a reranker, and leave out those not relevant enough.
 
-**Provenance** ties each chunk to its source, so search applies its permissions, regular indexing keeps it current, and the copy follows the source's rules on where data is kept.
+**Provenance** ties each chunk to its source, so search applies its permissions, regular indexing keeps it current, and the copy follows the source's rules on where data is kept. Where permissions cannot be kept, only what everyone may see is copied.
 
 ---
 

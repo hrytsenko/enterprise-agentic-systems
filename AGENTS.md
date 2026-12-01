@@ -18,22 +18,22 @@ The guide is split into topics, one page for each part of agentic systems: agent
 
 The home page gives a brief intro, the scope, the reasons that span the parts, such as data terms, and the teams that the parts need. A topic repeats such a reason only as a clause, where a decision depends on it.
 
-Within a topic, each term is defined once, where it first belongs, and is bold there. When a topic needs a term that another topic explains in depth, it explains the term only as far as the topic needs and leaves the depth to the other topic. Terms common to the whole guide, such as agent, model, or MCP, need no explanation.
+Within a topic, each term is defined once, where it first belongs, and is bold there. When a topic needs a term that another topic explains in depth, it explains the term only as far as the topic needs and leaves the depth to the other topic. Terms common to the whole guide, such as agent, model, token, or MCP, need no explanation outside their own topic.
 
 ## Topics
 
-A topic is split into an intro that gives the whole picture and subtopics that give the details. The intro defines the topic and names its three or four subtopics in one sentence, with a clause on what each does. Each subtopic is a capability that the organization sets up for many teams: it has real tooling, takes expertise to run, and brings value to the business.
+A topic is split into an intro that gives the whole picture and subtopics that give the details. The intro defines the topic and names its three subtopics in one sentence, with a clause on what each does. Each subtopic is a capability that the organization sets up for many teams: it has real tooling, takes expertise to run, and brings value to the business.
 
-Subtopics follow the order in which the intro names them. Each opens with a short paragraph that explains the capability and repeats its term in bold, then lists its three most important aspects, saying what each is and how it works. The aspects build on each other, and a closing paragraph can explain what spans them. A subtopic ends with a reference product, saying which of its aspects the product covers and what it leaves to separate services. Editions and prices are left to due diligence. Free and open-source software (FOSS) is preferred, but not required.
+Subtopics follow the order in which the intro names them. Each opens with a short paragraph that explains the capability and repeats its term in bold, then lists its three most important aspects, saying what each is and how it works. The aspects build on each other, and a closing paragraph can explain what spans them. A subtopic ends with a reference product, saying which of its aspects the product covers and, where it needs them, which separate services it works with. Editions and prices are left to due diligence. Free and open-source software (FOSS) is preferred, but not required.
 
 ## Takeaways
 
-A Takeaways tip (`:::tip[Takeaways]`) closes a topic's intro. It is not a summary but the two or three most important takeaways, those that significantly impact decisions or require actions, the most important first. Each is a short bold title that names an action, followed by one short sentence that explains why. Readers may stop after the intro, so each takeaway stands on its own, without terms that only the subtopics explain.
+A Takeaways tip (`:::tip[Takeaways]`) closes a topic's intro. It is not a summary but the two most important takeaways, those that significantly impact decisions or require actions, the most important first. Each is a short bold title that names an action, followed by one short sentence that explains why. Readers may stop after the intro, so each takeaway stands on its own, without terms that only the subtopics explain.
 
 ## Slides
 
-The deck presents the guide, which people then read on their own. A slide is not a copy of a page but serves the presentation: it can reword, summarize, reorder, and illustrate the content with analogies and examples, but it cannot contradict or extend it. When a slide needs something that the guide does not say, the guide changes first, and when the guide changes, the slides that depend on it change too.
+The deck presents the guide, which people then read on their own. A slide is not a copy of a page but serves the presentation: it can reword, summarize, and reorder the content, but it cannot contradict or extend it. When a slide needs something that the guide does not say, the guide changes first, and when the guide changes, the slides that depend on it change too.
 
-Extending means adding a claim, an AI term, or an AI concept that the guide does not have. Other wording is free where it makes a slide clearer or fits its layout. A summary keeps the conditions that a statement depends on, because without them it can contradict the guide. An analogy or an example illustrates a point that the guide makes and stays within its scope.
+Extending means adding a claim, an AI term, or an AI concept that the guide does not have. Other wording is free where it makes a slide clearer or fits its layout. A summary keeps the conditions that a statement depends on, because without them it can contradict the guide.
 
-The deck is slides-first: the presenter reads the content from the slides, not from speaker notes. Notes can add details that the guide gives, and they follow the same rules as slides.
+The deck is slides-first: the presenter reads the content from the slides, not from speaker notes.

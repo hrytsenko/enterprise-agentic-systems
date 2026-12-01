@@ -12,7 +12,7 @@ With **agentic retrieval**, the agent gets these ways to find data as tools, usu
 :::tip[Takeaways]
 
 - **Set ownership.** Only the organization can decide which content is correct and what it means, so each source needs an owner.
-- **Propagate permissions.** A copy without the permissions of its source can show anyone what only some may see.
+- **Propagate permissions.** Search and graphs work on copies, and a copy without the permissions of its source can show anyone what only some may see.
 
 :::
 
@@ -45,7 +45,7 @@ A reference product is [WrenAI](https://www.getwren.ai/), which covers definitio
 A **knowledge graph** stores facts as things and the links between them, so one answer can draw on several systems. It pays off for questions that take several links, which separate searches can miss.
 
 1. **Ontology.** An ontology lists the kinds of things, such as customers and orders, the links allowed between them, and the rules they follow. This gives them one meaning across systems: customers in sales and accounts in billing become one kind of thing. It can start small, with the things that the most valuable questions need. Departments have to share one ontology, and it changes as the business does, so it needs ownership.
-2. **Facts.** An ETL pipeline usually fills the graph with facts, such as one customer placing one order. Records are mapped to the ontology through their identifiers. Documents need a model to extract facts, which can produce wrong ones. **Entity resolution** matches the same thing, or entity, across sources, such as one company listed under two names: a missed match hides links, and a wrong one connects things that have nothing in common.
+2. **Facts.** A data pipeline usually fills the graph with facts, such as one customer placing one order. Records are mapped to the ontology through their identifiers. Documents need a model to extract facts, which can produce wrong ones. **Entity resolution** matches the same thing, or entity, across sources, such as one company listed under two names: a missed match hides links, and a wrong one connects things that have nothing in common.
 3. **Queries.** A query follows links from one thing to the next, which is called **traversal**, such as from a supplier to its products and their orders. The links followed can be shown with the answer, so people can check it. Permissions on things and links decide what each person or agent can follow, but a graph that copies its sources does not inherit their permissions. Results grow with every link, so queries need a limit on how far they go.
 
 Approaches to knowledge graphs differ in how the facts get in. With **GraphRAG**, a model extracts them from documents, and the search follows links from the matching chunks, which takes less work from people but leaves the facts unchecked. With a **graph database**, a pipeline loads them, and the model explores them by writing its own queries, which is more flexible but leaves the ontology and the facts to the team.

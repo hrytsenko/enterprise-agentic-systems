@@ -5,7 +5,7 @@ description: What sovereign models are and what it takes to run them.
 
 An agent reaches a model through a **platform**, which accepts its requests, runs the model, and returns the responses. A **sovereign model** runs on a platform that the organization controls, so the data in requests and responses stays there. Sovereignty is about who controls the platform, not who trained the model. Running sovereign models takes three capabilities: an **inference gateway** that lets requests in and spreads the load, an **inference engine** that runs the model on **GPUs**, the processors that models need, and an **open-weight model**, published for anyone to download, that produces the responses.
 
-Requests usually come through an **AI gateway**, one entry to all models, which handles what is the same for each of them: who may use a model, how much, and what requests and responses may contain. Sovereign models leave this to it, including moderation, because an open-weight model comes without the screening for harmful content that vendors run around their own models. The rest of the path is about using the GPUs well: the inference gateway decides when and where a request runs, and the engine turns it into a response.
+Requests come through an **AI gateway**, one entry to all models, which handles what is the same for each of them: who may use a model, how much, and what requests and responses may contain. Sovereign models leave this to it, including moderation, because an open-weight model comes without the screening for harmful content that vendors run around their own models. The rest of the path is about using the GPUs well: the inference gateway decides when and where a request runs, and the engine turns it into a response.
 
 :::tip[Takeaways]
 
@@ -48,4 +48,4 @@ An **open-weight model** is published with its **weights**, the numbers learned 
 
 **Provisioning** assigns GPUs to engines and scales the engines as load changes, with tools such as Kubernetes. The GPUs can be rented or owned. Rented ones need no large purchase and can be given up later, but the cloud provider's terms apply, while owned ones keep the data on the organization's own premises.
 
-A reference product is [Qwen](https://huggingface.co/Qwen), a model family with open-weight models of many sizes.
+A reference product is [Qwen](https://huggingface.co/Qwen), a model family with open-weight models of many sizes, often also published in quantized versions.
