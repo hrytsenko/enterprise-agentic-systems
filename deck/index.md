@@ -42,7 +42,7 @@ The organization needs teams with the expertise to run its agentic systems.
 - **Data engineers** build the pipelines and monitor their runs.
 - **Platform engineers** run the registry, gateways, stores, and pipelines, and the models on GPUs.
 
-A vendor's solution can take over much of the platform work, but not the governance or the ownership of data.
+A vendor's solution can take over much of the platform and pipeline work, but not the governance or the ownership of data.
 
 ---
 
@@ -54,8 +54,8 @@ Adopting agents means controlling the assets that they use, such as skills and M
 - **AI gateway** controls requests to models.
 - **MCP gateway** controls actions on other systems.
 
-> - **Curate assets.** People rarely see what an agent uses during a task, so only reviewed instructions and tools should reach it.
-> - **Control access.** Close every route around the gateways, because limits hold only where agents cannot avoid them.
+> - **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
+> - **Control access.** Limits hold only where agents cannot avoid them, so every route to models and other systems has to pass through the gateways.
 
 ---
 
@@ -112,8 +112,8 @@ Sovereign models run on a platform that the organization controls, so the data i
 - **Inference engine** runs the model on GPUs and turns each request into a response.
 - **Open-weight model** has published weights, so the organization can run it.
 
-> - **Plan GPUs.** They cost the same busy or idle, so size them for the models, the requests, and their volume before committing.
-> - **Test models.** Open-weight models often trail the leading ones, so try them on real tasks before relying on them.
+> - **Select models.** Every model, from the main ones to those for screening and search, takes GPUs and may trail the leading ones, so run only those that the work needs and try each on its tasks.
+> - **Plan capacity.** GPUs cost the same busy or idle, and running many models on them takes experienced engineers, so size both before committing.
 
 ---
 
@@ -170,8 +170,8 @@ Semantic data is data that agents can find by its meaning, rather than by exact 
 - **Semantic layer** applies business definitions to records.
 - **Knowledge graph** links business entities by one ontology.
 
-> - **Set ownership.** Only the organization can decide which content is correct and what it means, so each source needs an owner.
-> - **Propagate permissions.** Search and graphs work on copies, and a copy without the permissions of its source can show anyone what only some may see.
+> - **Define meaning.** Only the organization can decide which documents are correct, what business terms mean, and how things link, and each needs an owner as the business changes.
+> - **Maintain copies.** Search and graphs work on copies, which have to be built and kept current with the content and permissions of their sources.
 
 ---
 
@@ -217,3 +217,20 @@ A graph that links things under a common ontology, so one answer can span severa
 - **Queries.** Follow links by traversal, within permissions and a limit on depth, and show the links with the answer.
 
 Approaches differ in how facts get in: with **GraphRAG**, a model extracts them from documents, and with a **graph database**, a pipeline loads them from records.
+
+---
+
+<!-- _header: Agentic Systems -->
+
+# What it takes
+
+Each part has two sources of cost, governance and platform, both to set up and to keep running. Weigh them against current resources and expertise before adopting agentic systems.
+
+|                | Governed agents | Sovereign models | Semantic data   |
+|----------------|-----------------|------------------|-----------------|
+| **Governance** | Curate assets   | Select models    | Define meaning  |
+| **Platform**   | Control access  | Plan capacity    | Maintain copies |
+
+A vendor's solution can take over much of the platform and pipeline work, but not the governance or the ownership of data.
+
+Read the guide for the details: [Enterprise Agentic Systems](https://hrytsenko.github.io/enterprise-agentic-systems/)

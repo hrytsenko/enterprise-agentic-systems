@@ -28,7 +28,7 @@ Subtopics follow the order in which the intro names them. Each opens with a shor
 
 ## Takeaways
 
-A Takeaways tip (`:::tip[Takeaways]`) closes a topic's intro. It is not a summary but the two most important takeaways, those that significantly impact decisions or require actions, the most important first. Each is a short bold title that names an action, followed by one short sentence that explains why. Readers may stop after the intro, so each takeaway stands on its own, without terms that only the subtopics explain.
+A Takeaways tip (`:::tip[Takeaways]`) closes a topic's intro. It is not a summary but two takeaways that significantly impact decisions or require actions: first what the organization has to do, its governance, then what it has to run, its platform. The deck's closing slide groups the takeaways of all topics by these two. Each is a bold title of two words, an action and its object, followed by one sentence that gives the reason and what follows from it. Readers may stop after the intro, so each takeaway stands on its own, without terms that only the subtopics explain.
 
 ## Slides
 

@@ -9,8 +9,8 @@ An **agent** is software that lets a model solve tasks: the model makes the deci
 
 :::tip[Takeaways]
 
-- **Curate assets.** People rarely see what an agent uses during a task, so only reviewed instructions and tools should reach it.
-- **Control access.** Close every route around the gateways, because limits hold only where agents cannot avoid them.
+- **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
+- **Control access.** Limits hold only where agents cannot avoid them, so every route to models and other systems has to pass through the gateways.
 
 :::
 

@@ -11,8 +11,8 @@ With **agentic retrieval**, the agent gets these ways to find data as tools, usu
 
 :::tip[Takeaways]
 
-- **Set ownership.** Only the organization can decide which content is correct and what it means, so each source needs an owner.
-- **Propagate permissions.** Search and graphs work on copies, and a copy without the permissions of its source can show anyone what only some may see.
+- **Define meaning.** Only the organization can decide which documents are correct, what business terms mean, and how things link, and each needs an owner as the business changes.
+- **Maintain copies.** Search and graphs work on copies, which have to be built and kept current with the content and permissions of their sources.
 
 :::
 
