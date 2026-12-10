@@ -1,0 +1,58 @@
+# Semantic data: three ways for documents and records to reach agents.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+
+direction: right
+
+classes: {
+  capability: {
+    width: 200
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      font-color: "#3447b3"
+      font-size: 22
+      bold: false
+      border-radius: 8
+    }
+  }
+  neighbor: {
+    width: 150
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      stroke-dash: 2
+      font-color: "#1f2a6b"
+      font-size: 20
+      bold: false
+      border-radius: 8
+    }
+  }
+}
+
+documents: Documents {class: neighbor}
+records: Records {class: neighbor}
+
+# The graph sits in the middle, because it takes facts from both documents and records.
+search: Semantic search {class: capability}
+graph: Knowledge graph {class: capability}
+layer: Semantic layer {class: capability}
+
+mcp-servers: MCP servers {class: neighbor}
+agents: Agents {class: neighbor}
+
+documents -> search
+documents -> graph
+records -> graph
+records -> layer
+search -> mcp-servers
+graph -> mcp-servers
+layer -> mcp-servers
+mcp-servers -> agents

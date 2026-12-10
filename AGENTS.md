@@ -30,10 +30,18 @@ Subtopics follow the order in which the intro names them. Each opens with a shor
 
 A Takeaways tip (`:::tip[Takeaways]`) closes a topic's intro. It is not a summary but two takeaways that significantly impact decisions or require actions: first what the organization has to do, its governance, then what it has to run, its platform. The deck's closing slide groups the takeaways of all topics by these two. Each is a bold title of two words, an action and its object, followed by one sentence that gives the reason and what follows from it. Readers may stop after the intro, so each takeaway stands on its own, without terms that only the subtopics explain.
 
+## Diagrams
+
+A topic's intro can have one diagram, placed right before the takeaways, which shows how the three subtopics work together. It illustrates what the page says and adds nothing to it. Solid boxes are the subtopics, and dashed boxes are what they work with.
+
+A diagram is a D2 specification and the SVG rendered from it: change the specification, render the SVG, and commit both. Rename or remove them together.
+
 ## Slides
 
 The deck presents the guide, which people then read on their own. A slide is not a copy of a page but serves the presentation: it can reword, summarize, and reorder the content, but it cannot contradict or extend it. When a slide needs something that the guide does not say, the guide changes first, and when the guide changes, the slides that depend on it change too.
 
-Extending means adding a claim, an AI term, or an AI concept that the guide does not have. Other wording is free where it makes a slide clearer or fits its layout. A summary keeps the conditions that a statement depends on, because without them it can contradict the guide.
+Extending means adding a claim, an AI term, or an AI concept that the guide does not have. Other wording is free where it makes a slide clearer or fits its layout. A summary keeps the conditions that a statement depends on, because without them it can contradict the guide. A slide shows diagrams from the guide, never its own.
+
+Each topic takes five slides. The first has a short intro, the three subtopics in one sentence each, and the topic's diagram. Then each subtopic has its own slide, and the last slide has the takeaways. They close the whole topic here, not its intro as in the guide, because the audience sees every slide.
 
 The deck is slides-first: the presenter reads the content from the slides, not from speaker notes.

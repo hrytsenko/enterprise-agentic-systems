@@ -1,0 +1,51 @@
+# Governed agents: the registry supplies agents, which reach models and other systems only through the gateways.
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+  }
+}
+
+direction: right
+
+classes: {
+  capability: {
+    width: 200
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      font-color: "#3447b3"
+      font-size: 22
+      bold: false
+      border-radius: 8
+    }
+  }
+  neighbor: {
+    width: 150
+    height: 64
+    style: {
+      fill: "#ffffff"
+      stroke: "#3447b3"
+      stroke-dash: 2
+      font-color: "#1f2a6b"
+      font-size: 20
+      bold: false
+      border-radius: 8
+    }
+  }
+}
+
+registry: Agent registry {class: capability}
+agents: Agents {class: neighbor}
+
+ai-gateway: AI gateway {class: capability}
+models: Models {class: neighbor}
+
+mcp-gateway: MCP gateway {class: capability}
+systems: Other systems {class: neighbor}
+
+registry -> agents
+agents -> ai-gateway -> models
+agents -> mcp-gateway -> systems

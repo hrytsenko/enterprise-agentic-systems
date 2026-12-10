@@ -9,6 +9,8 @@ A model knows only what it learned in training, so the organization's **data**, 
 
 With **agentic retrieval**, the agent gets these ways to find data as tools, usually through MCP servers, and the model decides which to use, what to ask, and when to look again. It finds more than a single lookup, but takes more steps and tokens. Each tool runs under the agent's identity, its own or a user's, which decides what it may find.
 
+![Semantic data: semantic search draws on documents, the semantic layer on records, and the knowledge graph on both, and agents use all three, usually through MCP servers.](../../assets/diagrams/semantic-data.svg)
+
 :::tip[Takeaways]
 
 - **Define meaning.** Only the organization can decide which documents are correct, what business terms mean, and how things link, and each needs an owner as the business changes.

@@ -54,8 +54,7 @@ Adopting agents means controlling the assets that they use, such as skills and M
 - **AI gateway** controls requests to models.
 - **MCP gateway** controls actions on other systems.
 
-> - **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
-> - **Control access.** Limits hold only where agents cannot avoid them, so every route to models and other systems has to pass through the gateways.
+![w:1000 Governed agents: the agent registry supplies agents, which reach models only through the AI gateway and other systems only through the MCP gateway.](../src/assets/diagrams/governed-agents.svg)
 
 ---
 
@@ -104,16 +103,24 @@ The one way from the organization's agents to all MCP servers. It controls the t
 
 ---
 
+<!-- _header: Governed agents -->
+
+# Takeaways
+
+- **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
+- **Control access.** Limits hold only where agents cannot avoid them, so every route to models and other systems has to pass through the gateways.
+
+---
+
 # Sovereign models
 
 Sovereign models run on a platform that the organization controls, so the data in requests and responses stays there. Still, sovereignty is about who controls the platform, not who trained the model.
 
-- **Inference gateway** lets requests in and spreads them across engines.
+- **Inference gateway** lets requests in from the AI gateway, which decides who may use a model, and spreads them across engines.
 - **Inference engine** runs the model on GPUs and turns each request into a response.
 - **Open-weight model** has published weights, so the organization can run it.
 
-> - **Select models.** Every model, from the main ones to those for screening and search, takes GPUs and may trail the leading ones, so run only those that the work needs and try each on its tasks.
-> - **Plan capacity.** GPUs cost the same busy or idle, and running many models on them takes experienced engineers, so size both before committing.
+![w:1000 Sovereign models: a request goes from an agent through the AI gateway and the inference gateway to an inference engine that runs an open-weight model.](../src/assets/diagrams/sovereign-models.svg)
 
 ---
 
@@ -162,16 +169,24 @@ A model published with its weights, the numbers learned in training, so the orga
 
 ---
 
+<!-- _header: Sovereign models -->
+
+# Takeaways
+
+- **Select models.** Every model, from the main ones to those for screening and search, takes GPUs and may trail the leading ones, so run only those that the work needs and try each on its tasks.
+- **Plan capacity.** GPUs cost the same busy or idle, and running many models on them takes experienced engineers, so size both before committing.
+
+---
+
 # Semantic data
 
-Semantic data is data that agents can find by its meaning, rather than by exact words or database fields. Still, a model knows only what it learned in training, so the data has to reach it with each task.
+Semantic data is data that agents can find by its meaning, rather than by exact words or database fields. Still, a model knows only what it learned in training, so the data has to reach it with each task, usually through MCP servers.
 
 - **Semantic search** indexes documents and matches them to a question.
 - **Semantic layer** applies business definitions to records.
 - **Knowledge graph** links business entities by one ontology.
 
-> - **Define meaning.** Only the organization can decide which documents are correct, what business terms mean, and how things link, and each needs an owner as the business changes.
-> - **Maintain copies.** Search and graphs work on copies, which have to be built and kept current with the content and permissions of their sources.
+![h:250 Semantic data: semantic search draws on documents, the semantic layer on records, and the knowledge graph on both, and agents use all three, usually through MCP servers.](../src/assets/diagrams/semantic-data.svg)
 
 ---
 
@@ -217,6 +232,15 @@ A graph that links things under a common ontology, so one answer can span severa
 - **Queries.** Follow links by traversal, within permissions and a limit on depth, and show the links with the answer.
 
 Approaches differ in how facts get in: with **GraphRAG**, a model extracts them from documents, and with a **graph database**, a pipeline loads them from records.
+
+---
+
+<!-- _header: Semantic data -->
+
+# Takeaways
+
+- **Define meaning.** Only the organization can decide which documents are correct, what business terms mean, and how things link, and each needs an owner as the business changes.
+- **Maintain copies.** Search and graphs work on copies, which have to be built and kept current with the content and permissions of their sources.
 
 ---
 

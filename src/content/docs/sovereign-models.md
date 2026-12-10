@@ -7,6 +7,8 @@ An agent reaches a model through a **platform**, which accepts its requests, run
 
 Requests come through an **AI gateway**, one entry to all models, which handles what is the same for each of them: who may use a model, how much, and what requests and responses may contain. Sovereign models leave this to it, including moderation, because an open-weight model comes without the screening for harmful content that vendors run around their own models. The rest of the path is about using the GPUs well: the inference gateway decides when and where a request runs, and the engine turns it into a response.
 
+![Sovereign models: a request goes from an agent through the AI gateway and the inference gateway to an inference engine that runs an open-weight model.](../../assets/diagrams/sovereign-models.svg)
+
 :::tip[Takeaways]
 
 - **Select models.** Every model, from the main ones to those for screening and search, takes GPUs and may trail the leading ones, so run only those that the work needs and try each on its tasks.

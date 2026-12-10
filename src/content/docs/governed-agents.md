@@ -7,6 +7,8 @@ An **agent** is software that lets a model solve tasks: the model makes the deci
 
 **Governed agents** use only what the organization has approved and reach models and other systems only by routes that it controls, so they replace **shadow AI**, the use of AI that the organization has not approved and cannot see. They rely on three capabilities: an **agent registry** that holds approved agents and what they may use, an **AI gateway** that controls requests to models, and an **MCP gateway** that controls actions on other systems.
 
+![Governed agents: the agent registry supplies agents, which reach models only through the AI gateway and other systems only through the MCP gateway.](../../assets/diagrams/governed-agents.svg)
+
 :::tip[Takeaways]
 
 - **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
