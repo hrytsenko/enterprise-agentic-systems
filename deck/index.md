@@ -116,7 +116,7 @@ The one way from the organization's agents to all MCP servers. It controls the t
 
 Sovereign models run on a platform that the organization controls, so the data in requests and responses stays there. Still, sovereignty is about who controls the platform, not who trained the model.
 
-- **Inference gateway** lets requests in from the AI gateway, which decides who may use a model, and spreads them across engines.
+- **Inference gateway** lets requests in and spreads them across engines.
 - **Inference engine** runs the model on GPUs and turns each request into a response.
 - **Open-weight model** has published weights, so the organization can run it.
 
@@ -133,24 +133,24 @@ The front door to the models that the organization runs. It controls requests on
 
 - **Admission.** Let requests in, queue or refuse them, and order them by priorities and fairness.
 - **Balancing.** Pick a replica for each request by its queue, free memory, and cache.
-- **Rollouts.** Resolve each model name to a version, and give a new one a canary share that grows while results hold up.
+- **Rollouts.** Map each model name to a version, and start a new one with a canary, a small share of requests that grows while results hold up.
 
-**Monitoring** tracks waits, load, and use per caller to plan capacity and split its cost, and logs of full requests follow the rules of their data.
+**Monitoring** tracks waits, load, and canaries, and adds use per caller to plan capacity and split its cost. Logs of full requests follow the rules of their data.
 
 ---
 
 <!-- _header: Sovereign models -->
-<!-- _footer: "Reference product: [vLLM](https://vllm.ai/), which runs most open-weight models and covers the KV cache and scheduling." -->
+<!-- _footer: "Reference product: [vLLM](https://vllm.ai/), which runs most open-weight models and covers prefill, generation, and caching." -->
 
 # Inference engine
 
 The software that runs a model on GPUs. Turning a request into a response is called inference.
 
-- **Input tokens.** Split the request into tokens, which differ by model, and process them all at once in prefill.
-- **Output tokens.** Produce the response one token at a time, with reasoning models writing their thinking first.
-- **KV cache.** Keep each token's work for later passes, and with prompt caching, reuse a matching prefix in later requests.
+- **Prefill.** Split the request into tokens, which differ by model, and process them all at once.
+- **Generation.** Produce the response one token at a time, with reasoning models writing their thinking first.
+- **Caching.** Keep each token's work in the KV cache for later passes, and with prompt caching, reuse a matching prefix in later requests.
 
-**Scheduling** decides how many requests run together: more use the GPUs better but slow each response, and KV cache memory limits how many fit.
+**Scheduling** decides how many requests run together: more use the GPUs better but slow each response, a long prefill can hold up other requests, and KV cache memory limits how many fit.
 
 ---
 
@@ -161,11 +161,11 @@ The software that runs a model on GPUs. Turning a request into a response is cal
 
 A model published with its weights, the numbers learned in training, so the organization can download and run it.
 
-- **Weights.** Choose by size in parameters, context window, and license, and send simpler work to smaller models.
-- **GPUs.** Fit the weights and KV caches in GPU memory, where a 27B model at 16 bits alone takes about 55 GB, and split larger models across GPUs.
-- **Quantization.** Store weights with fewer bits, such as 8 instead of 16, to halve memory for somewhat worse responses.
+- **Selection.** Take the smallest model that does the work well, and check its license.
+- **Sizing.** Count GPUs by the memory for weights, which grow with the model, and KV caches, which grow with load.
+- **Quantization.** Store weights with fewer bits to reduce their memory, for somewhat worse responses.
 
-**Provisioning** assigns GPUs to engines and scales them with load, whether the GPUs are rented under a cloud provider's terms or owned on premises.
+**Provisioning** gives each engine the GPUs that its model needs and scales engines with load, whether the GPUs are rented under a cloud provider's terms or owned on premises.
 
 ---
 
