@@ -1,4 +1,4 @@
-# Governed agents: the registry supplies agents, which reach models and other systems only through the gateways.
+# Governed agents: the hub offers agents, which reach models and other systems only through the gateways.
 
 vars: {
   d2-config: {
@@ -37,7 +37,7 @@ classes: {
   }
 }
 
-registry: Agent registry {class: capability}
+hub: Agent hub {class: capability}
 agents: Agents {class: neighbor}
 
 ai-gateway: AI gateway {class: capability}
@@ -46,6 +46,6 @@ models: Models {class: neighbor}
 mcp-gateway: MCP gateway {class: capability}
 systems: Other systems {class: neighbor}
 
-registry -> agents
+hub -> agents
 agents -> ai-gateway -> models
 agents -> mcp-gateway -> systems

@@ -38,9 +38,9 @@ Where the terms are enough, the vendor's solution is simpler and usually the bet
 
 The organization needs teams with the expertise to run its agentic systems.
 
-- **Governance team**, with security, sets policies, approves assets and models after they are tried on real tasks, and gives each data source, definition, and ontology an owner.
+- **Governance team**, with security, sets policies, approves agents, models, and tools after they are tried on real tasks, and gives each data source, definition, and ontology an owner.
 - **Data engineers** build the pipelines and monitor their runs.
-- **Platform engineers** run the registry, gateways, stores, and pipelines, and the models on GPUs.
+- **Platform engineers** run the agent hub, gateways, stores, and pipelines, and the models on GPUs.
 
 A vendor's solution can take over much of the platform and pipeline work, but not the governance or the ownership of data.
 
@@ -48,28 +48,28 @@ A vendor's solution can take over much of the platform and pipeline work, but no
 
 # Governed agents
 
-Adopting agents means controlling the assets that they use, such as skills and MCP servers, and their routes to models and other systems. Still, governance is only as useful as it is complete: any route around it opens the way to **shadow AI**.
+The organization publishes agents, models, and tools by purpose, such as hiring or analytics, and decides which vendors and systems stand behind them. Still, governance is only as useful as it is complete: any route around it opens the way to **shadow AI**.
 
-- **Agent registry** holds approved agents and what they may use.
+- **Agent hub** offers approved agents to people and business processes.
 - **AI gateway** controls requests to models.
 - **MCP gateway** controls actions on other systems.
 
-![w:1000 Governed agents: the agent registry supplies agents, which reach models only through the AI gateway and other systems only through the MCP gateway.](../src/assets/diagrams/governed-agents.svg)
+![w:1000 Governed agents: the agent hub offers agents, which reach models only through the AI gateway and other systems only through the MCP gateway.](../src/assets/diagrams/governed-agents.svg)
 
 ---
 
 <!-- _header: Governed agents -->
-<!-- _footer: "Reference product: [agentregistry](https://aregistry.ai/), which covers assets, catalogs, and approval." -->
+<!-- _footer: "Reference product: [LibreChat](https://www.librechat.ai/), which covers agents and entitlements and keeps earlier versions, while approval is the organization's own process." -->
 
-# Agent registry
+# Agent hub
 
-Agents and what they use, kept as assets with owners and versions, so teams share them instead of copying them.
+The one place that offers approved agents to people and business processes, ready to use through the gateways.
 
-- **Assets.** Describe agents by definitions that reference skills, MCP servers, and plugins.
-- **Catalogs.** List assets with owners and versions, grant them by entitlement, and keep assistants to the catalog with managed settings.
-- **Approval.** Try each version on real tasks, check where it comes from and what it carries, and pin it until the next one is approved.
+- **Agents.** Define each agent by its instructions, skills, model, and tools, and let teams draft their own only from what the gateways provide.
+- **Approval.** Try each version on real tasks, check where its skills come from and what they carry, and pin it until the next one is approved.
+- **Entitlements.** Offer agents by the groups that people belong to, and tell the gateways who is asking, so access, limits, and costs apply to them.
 
-The **harness**, the agent with the assets and settings that it loads, is tried and pinned as a whole, because the same model can behave differently in another harness.
+The **harness**, everything around the model that decides what an agent can do, comes mostly from the hub, so each version is tried there.
 
 ---
 
@@ -81,7 +81,7 @@ The **harness**, the agent with the assets and settings that it loads, is tried 
 The one way from the organization's agents to all models, including its own. It controls requests on their way out.
 
 - **Access.** Identify callers by the identity system or virtual keys, allow approved models, and apply rate limits.
-- **Routing.** Resolve each model name to a model and platform, route requests by rules, and hold each fallback to the same data rules.
+- **Routing.** Publish virtual models by purpose, such as analytics, choose the model and platform behind each, and hold fallbacks to the same data rules.
 - **Metering.** Count tokens per caller and model, price them at platform rates, and apply budgets.
 
 **Screening** blocks or masks what breaks a policy in requests and responses, and the logs need masking too.
@@ -95,7 +95,7 @@ The one way from the organization's agents to all models, including its own. It 
 
 The one way from the organization's agents to all MCP servers. It controls the tools they reach and the access behind them.
 
-- **Servers.** Put approved servers behind one address, show each agent only approved tools, and refuse other tool calls.
+- **Servers.** Combine approved tools from several servers into a virtual MCP server for one purpose, such as hiring, approve it as a whole, and refuse other tool calls.
 - **Identities.** Identify agents inside business processes by service accounts, and let assistants act on behalf of users.
 - **Credentials.** Hold credentials in a vault, add them to calls on the way out, and make them narrow and short-lived.
 
@@ -107,7 +107,7 @@ The one way from the organization's agents to all MCP servers. It controls the t
 
 # Takeaways
 
-- **Curate assets.** People rarely see what an agent uses during a task, so only reviewed versions of instructions and tools should reach it.
+- **Publish capabilities.** People know their work, but rarely see what an agent uses to do it, so the organization has to publish agents, models, and tools by purpose and review each one before it is used.
 - **Control access.** Limits hold only where agents cannot avoid them, so every route to models and other systems has to pass through the gateways.
 
 ---
@@ -250,10 +250,10 @@ Approaches differ in how facts get in: with **GraphRAG**, a model extracts them 
 
 Each part has two sources of cost, governance and platform, both to set up and to keep running. Weigh them against current resources and expertise before adopting agentic systems.
 
-|                | Governed agents | Sovereign models | Semantic data   |
-|----------------|-----------------|------------------|-----------------|
-| **Governance** | Curate assets   | Select models    | Define meaning  |
-| **Platform**   | Control access  | Plan capacity    | Maintain copies |
+|                | Governed agents      | Sovereign models | Semantic data   |
+|----------------|----------------------|------------------|-----------------|
+| **Governance** | Publish capabilities | Select models    | Define meaning  |
+| **Platform**   | Control access       | Plan capacity    | Maintain copies |
 
 A vendor's solution can take over much of the platform and pipeline work, but not the governance or the ownership of data.
 

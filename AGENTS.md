@@ -4,7 +4,7 @@
 
 A lean guide for managers and staff engineers to talk about enterprise agentic systems and judge what it takes to run them. It gives a clear foundation, not a shallow overview, deep enough to connect business needs with technical approaches. The guide focuses on enterprise capabilities, which a large organization sets up once for many teams, and describes what the organization runs rather than what vendors offer. Pages mention vendors only where a decision depends on them.
 
-The home page sets the scope: agents that do business work, not how teams use agents across the software development lifecycle (SDLC), and not how they build, host, and evaluate agents. Examples and data come from business work, and software work appears only where it concerns agent assets.
+The home page sets the scope: agents that do business work, not how teams use agents across the software development lifecycle (SDLC), and not how they build, host, and evaluate agents of their own. Examples and data come from business work, and software work appears only where it concerns agent assets.
 
 The guide speaks about agents with high autonomy that work in a secure environment. It explains what each control does, not where it falls short, because defense in depth covers that. It also leaves out a person approving each action, because that defeats the autonomy.
 
